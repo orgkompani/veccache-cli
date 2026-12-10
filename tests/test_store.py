@@ -14,6 +14,12 @@ class HashTest(unittest.TestCase):
     def test_collapses_whitespace(self):
         self.assertEqual(normalize("  a \n b\t"), "a b")
 
+    def test_tabs_and_newlines_match_spaces(self):
+        self.assertEqual(normalize("a\tb\nc"), normalize("a b c"))
+
+    def test_empty_string_normalizes_to_empty(self):
+        self.assertEqual(normalize("   \n\t "), "")
+
     def test_hash_is_stable_across_layout(self):
         self.assertEqual(content_hash("a  b"), content_hash("a b"))
 
